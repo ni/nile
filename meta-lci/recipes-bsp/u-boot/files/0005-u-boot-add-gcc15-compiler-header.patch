@@ -10,19 +10,21 @@ definitions for the current GCC 13 toolchain.
 Upstream-Status: Inappropriate [NI U-Boot lci/20.0.0 only]
 
 Signed-off-by: Joe Hershberger <joe.hershberger@ni.com>
+[cfc: rebased for wrynose to apply to gcc 15]
+Signed-off-by: Cristina Fuentes-Curiel <cristina.fuentes-curiel@emerson.com>
 ---
- include/linux/compiler-gcc13.h | 14 ++++++++++++++
+ include/linux/compiler-gcc15.h | 14 ++++++++++++++
  1 file changed, 14 insertions(+)
- create mode 100644 include/linux/compiler-gcc13.h
+ create mode 100644 include/linux/compiler-gcc15.h
 
-diff --git a/include/linux/compiler-gcc13.h b/include/linux/compiler-gcc13.h
+diff --git a/include/linux/compiler-gcc15.h b/include/linux/compiler-gcc15.h
 new file mode 100644
-index 0000000..c8b94b2
+index 0000000..e239dcc
 --- /dev/null
-+++ b/include/linux/compiler-gcc13.h
++++ b/include/linux/compiler-gcc15.h
 @@ -0,0 +1,14 @@
 +#ifndef __LINUX_COMPILER_H
-+#error "Please don't include <linux/compiler-gcc13.h> directly, include <linux/compiler.h> instead."
++#error "Please don't include <linux/compiler-gcc15.h> directly, include <linux/compiler.h> instead."
 +#endif
 +
 +#define __used                  __attribute__((__used__))
@@ -35,3 +37,5 @@ index 0000000..c8b94b2
 +#define __compiletime_object_size(obj) __builtin_object_size(obj, 0)
 +#define __compiletime_warning(message) __attribute__((warning(message)))
 +#define __compiletime_error(message) __attribute__((error(message)))
+--
+2.47.0
