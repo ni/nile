@@ -1,0 +1,52 @@
+#!/bin/bash
+#
+# Regenerate the gen-machine-conf machine configuration for an SDT-based board.
+#
+# Usage: scripts/regen-machine-conf <machine> <sdt>
+#
+# Replaces meta-nile/conf/{machine/versal-<machine>-sdt.conf, machine/include/
+# versal-<machine>-sdt/, dts/versal-<machine>-sdt/, multiconfig/
+# versal-<machine>-sdt-*.conf}. Don't edit those by hand; conf/machine/
+# <machine>.conf requires the generated conf and adds additional settings on top.
+#
+# <sdt> is a bitbake URL for the sdtgen output, e.g.
+#   git://<host>/<repo>;protocol=https;branch=<b>;rev=<sha>;S=<path/to/sdt>
+# It is recorded as SDT_URI in the generated conf.
+
+set -euo pipefail
+
+MACHINE=${1:?usage: $0 <machine> <sdt>}
+SDT=${2:?usage: $0 <machine> <sdt>}
+GEN_NAME=versal-$MACHINE-sdt
+TOP=$(realpath "$(dirname "$0")/..")
+CONF=$TOP/meta-nile/conf
+OUT=$TOP/build/gen-machine-conf/$GEN_NAME
+
+if [[ $SDT == *://* ]]; then
+	echo "### SDT URL: $SDT"
+else
+	# A local directory: make it absolute, as gen-machine-conf runs from a
+	# different directory inside the kas container.
+	SDT=$(realpath "$SDT")
+	echo "### Local SDT directory: $SDT"
+fi
+
+rm -rf "$OUT"
+cd "$TOP"
+
+# gen-machine-conf is cloned by kas (kas/includes/gen-machine-conf.yml). Its
+# locked commit must match the one meta-xilinx records for its submodule; keep
+# the two in sync by hand when updating meta-xilinx.
+#
+# gen-machine-conf only uses bitbake to fetch the SDT and build native tools, so
+# any machine works. Use meta-xilinx's stock versal-generic rather than
+# $MACHINE, whose conf requires the generated files this replaces.
+./kas-container shell "kas/targets/nile-image-dev_$MACHINE.yml" -c "
+MACHINE=versal-generic '$TOP/layers/gen-machine-conf/gen-machine-conf' parse-sdt --hw-description '$SDT' \
+	--machine-name $GEN_NAME -c '$OUT/conf' --output '$OUT/output'
+"
+
+cd "$OUT/conf"
+rm -rf "$CONF/machine/$GEN_NAME.conf" "$CONF/machine/include/$GEN_NAME" "$CONF/dts/$GEN_NAME" "$CONF/multiconfig/$GEN_NAME"-*.conf
+cp -r --parents "machine/$GEN_NAME.conf" "machine/include/$GEN_NAME" "dts/$GEN_NAME" "multiconfig/$GEN_NAME"-*.conf "$CONF/"
+git -C "$TOP" status --short -- meta-nile/conf
