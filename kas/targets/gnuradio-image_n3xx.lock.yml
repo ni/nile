@@ -1,0 +1,26 @@
+header:
+  version: 14
+overrides:
+  repos:
+    bitbake:
+      commit: 6e260eb6ab1631607ea414d9ff8ede1155faa5d9
+    meta-arm:
+      commit: 673e8d7c5dcd14de58092eb73e6ecc5eee5c1735
+    meta-ettus:
+      commit: 7e0fe86b7c27673407f2917f9de2e5595a442d76
+    meta-mender:
+      commit: 1b0a813e630a335acff12daff0da2e0aa59b191b
+    meta-openembedded:
+      commit: c734c2cb9713dbd6d50697a9f6c25ebdf3ae589e
+    meta-qt5:
+      commit: 4967c88083a9a385136252faeaf0ca04b701e892
+    meta-sdr:
+      commit: f1c81da49254ada1a551b75f2da13885ad4515a7
+    meta-security:
+      commit: 2703974d5e2d61b221dffa302c2e059a522adbf3
+    meta-stm32:
+      commit: 671610c4d5541b65de983986faf0d3ca8d4fb4e9
+    meta-virtualization:
+      commit: 18d58082b2458cf85438ac6e0f2f1fd0153318cb
+    openembedded-core:
+      commit: ae5a301091f5b0574ea7444aab40b309b6d9f3f2

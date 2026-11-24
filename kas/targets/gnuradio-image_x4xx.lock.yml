@@ -9,7 +9,7 @@ overrides:
     meta-arm:
       commit: 673e8d7c5dcd14de58092eb73e6ecc5eee5c1735
     meta-ettus:
-      commit: 2556915c9214e723c935b7bc7d7a426e3a3c3021
+      commit: 7e0fe86b7c27673407f2917f9de2e5595a442d76
     meta-mender:
       commit: 1b0a813e630a335acff12daff0da2e0aa59b191b
     meta-openamp:
