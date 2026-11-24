@@ -8,6 +8,10 @@ overrides:
       commit: f3c9a6e3d52f40abb4ef6a429fa075e44111b454
     meta-arm:
       commit: 673e8d7c5dcd14de58092eb73e6ecc5eee5c1735
+    meta-digilent:
+      commit: 34cdda1060207c94c31bde8cca15c63d69157401
+    meta-digilent-bsp:
+      commit: e1457902c645ca954f28e6ff9fc60a5348555159
     meta-openamp:
       commit: 4dda04a45cdf609a4ecbb862a8835d4f79fa2606
     meta-openembedded:
