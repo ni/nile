@@ -2,13 +2,6 @@ header:
   version: 19
 
 local_conf_header:
-  # TODO: meta-ettus-core's python3-gpiod recipe adds libgpiod-gpiosim as a
-  # dependency for ptests, but that dependency doesn't seem to exist with the
-  # version of libgpiod in scarthgap. This breaks use of the "ptest" DISTRO_FEATURE.
-  # Explicitly remove this dependency to work around this.
-  remove-gpiosim-dependency: |
-    RDEPENDS:python3-gpiod-ptest:remove = "libgpiod-gpiosim"
-
   using-uhd: |
     PACKAGECONFIG:pn-gnuradio ?= "uhd zeromq"
     PACKAGECONFIG:pn-gr-osmosdr ?= "uhd"

@@ -19,9 +19,12 @@ local_conf_header:
   using-old-kernel: |
     OLDEST_KERNEL = "5.10"
 
-  force-xilinx-2025.1: |
-    XILINX_RELEASE_VERSION = "v2025.1"
+  xilinx-2026.2: |
+    # Keep selecting the existing ni-titanium-xlnx-2025.1.conf machine file.
     XILINX_XSCT_VERSION = "2025.1"
+
+  fsbl-pmu-multiconfigs: |
+    BBMULTICONFIG:append = " ni-titanium-fsbl ni-titanium-pmu"
 
 machine: ni-titanium-rev5-mender
 
@@ -49,7 +52,6 @@ repos:
       meta-webserver:
 
   meta-openamp:
-    branch: "rel-v2025.1"
     layers:
       .:
 
@@ -67,7 +69,6 @@ repos:
       meta-arm-toolchain:
 
   meta-xilinx:
-    commit: "f24f5dde78fe9a8a30d56f0ee6699bed29f21bcf"  # tag: xlnx-rel-v2025.1
     layers:
       meta-xilinx-core:
       meta-microblaze:
@@ -76,7 +77,6 @@ repos:
       meta-xilinx-standalone-sdt:
 
   meta-amd-adaptive-socs:
-    branch: "rel-v2025.1"
     layers:
       meta-amd-adaptive-socs-core:
       meta-amd-adaptive-socs-bsp:
