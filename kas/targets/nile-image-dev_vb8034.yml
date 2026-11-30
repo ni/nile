@@ -19,7 +19,7 @@ artifacts:
   "uImage": "tmp/deploy/images/vb8034/uImage"
   "zImage": "tmp/deploy/images/vb8034/zImage"
   "u-boot-vb8034.elf": "tmp/deploy/images/vb8034/u-boot-vb8034.elf"
-  "ni-vb80x4.dtb": "tmp/deploy/images/vb8034/ni-vb80x4.dtb"
+  "ni-77DE.dtb": "tmp/deploy/images/vb8034/ni-77DE.dtb"
   "nile-image-dev-vb8034.rootfs.cpio.gz.u-boot": "tmp/deploy/images/vb8034/nile-image-dev-vb8034.rootfs.cpio.gz.u-boot"
   "nile-image-dev-vb8034.rootfs.tar.gz": "tmp/deploy/images/vb8034/nile-image-dev-vb8034.rootfs.tar.gz"
   "nile-image-dev-vb8034.rootfs.qemuboot.conf": "tmp/deploy/images/vb8034/nile-image-dev-vb8034.rootfs.qemuboot.conf"

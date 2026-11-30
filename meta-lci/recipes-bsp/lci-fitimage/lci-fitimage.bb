@@ -38,7 +38,7 @@ do_compile() {
     install -d "${fit}"
 
     install -m 0644 "${DEPLOY_DIR_IMAGE}/Image" "${fit}/Image"
-    install -m 0644 "${DEPLOY_DIR_IMAGE}/${KERNEL_DEVICETREE}" "${fit}/ni-lci.dtb"
+    install -m 0644 "${DEPLOY_DIR_IMAGE}/${@os.path.basename(d.getVar('KERNEL_DEVICETREE'))}" "${fit}/ni-lci.dtb"
     install -m 0644 "${S}/bootscript.txt" "${fit}/bootscript.txt"
 
     if [ ! -f "${LCI_FPGA_BITBIN}" ]; then
