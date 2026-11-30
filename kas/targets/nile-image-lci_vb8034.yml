@@ -11,7 +11,7 @@ target:
 artifacts:
   "lci-kernel.itb": "tmp/deploy/images/vb8034/lci-kernel.itb"
   "bootfs.ubifs": "tmp/deploy/images/vb8034/bootfs.ubifs"
-  "ni-vb80x4.dtb": "tmp/deploy/images/vb8034/ni-vb80x4.dtb"
+  "ni-77DE.dtb": "tmp/deploy/images/vb8034/ni-77DE.dtb"
   "nile-image-lci-vb8034.rootfs.squashfs": "tmp/deploy/images/vb8034/nile-image-lci-vb8034.rootfs.squashfs"
   "VB-8034.cfg": "tmp/deploy/images/vb8034/VB-8034.cfg"
   "firmware.info": "tmp/deploy/images/vb8034/firmware.info"
