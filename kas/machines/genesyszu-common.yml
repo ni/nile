@@ -15,13 +15,33 @@ repos:
   meta-nile-test:
     path: "meta-nile-test"
 
+  # TEMPORARY: Digilent only publishes scarthgap branches, so these patches
+  # carry wrynose layer compat (and the WIC files move required by the
+  # Wrynose sanity check).
   meta-digilent:
     layers:
       .:
+    patches:
+      allow-wrynose:
+        repo: meta-nile
+        path: "../kas/patches/meta-digilent/0001-conf-layer-allow-wrynose.patch"
+      wic-files-dir:
+        repo: meta-nile
+        path: "../kas/patches/meta-digilent/0002-wic-move-wks-files-to-files-wic.patch"
 
   meta-digilent-bsp:
     layers:
       .:
+    patches:
+      allow-wrynose:
+        repo: meta-nile
+        path: "../kas/patches/meta-digilent-bsp/0001-conf-layer-allow-wrynose.patch"
+      sdt-unpackdir:
+        repo: meta-nile
+        path: "../kas/patches/meta-digilent-bsp/0002-genesyszu-fetch-SDT-sources-into-UNPACKDIR.patch"
+      embeddedsw-upstream-status:
+        repo: meta-nile
+        path: "../kas/patches/meta-digilent-bsp/0003-embeddedsw-add-Upstream-Status-to-genesyszu-FSBL-pat.patch"
 
   meta-xilinx:
     layers:

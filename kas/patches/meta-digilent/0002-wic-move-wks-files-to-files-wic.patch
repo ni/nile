@@ -1,0 +1,20 @@
+From d7d2bae5d263acd7a3661c609c6d2601cf21b549 Mon Sep 17 00:00:00 2001
+From: Cristina Fuentes-Curiel <cristina.fuentes-curiel@emerson.com>
+Date: Tue, 8 Dec 2026 12:12:14 -0600
+Subject: [PATCH] wic: move wks files to files/wic
+
+Temporary until Digilent publishes a wrynose branch. Drop this patch
+and its kas entry when the branch is available.
+
+---
+ {wic => files/wic}/base.wks.in | 0
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+ rename {wic => files/wic}/base.wks.in (100%)
+
+diff --git a/wic/base.wks.in b/files/wic/base.wks.in
+similarity index 100%
+rename from wic/base.wks.in
+rename to files/wic/base.wks.in
+-- 
+2.47.0.vfs.0.3
+

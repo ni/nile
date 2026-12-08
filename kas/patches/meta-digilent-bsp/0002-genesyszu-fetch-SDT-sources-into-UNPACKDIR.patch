@@ -1,0 +1,62 @@
+From 6a01b4a2a8244e1dcc7f27a66ee9df741da237bb Mon Sep 17 00:00:00 2001
+From: Cristina Fuentes-Curiel <cristina.fuentes-curiel@emerson.com>
+Date: Tue, 8 Dec 2026 13:22:14 -0600
+Subject: [PATCH] genesyszu: fetch SDT sources into UNPACKDIR
+
+Temporary until Digilent publishes a wrynose branch. Drop this patch
+and its kas entry when the branch is available.
+
+---
+ conf/machine/genesyszu-3eg.conf | 4 ++--
+ conf/machine/genesyszu-5ev.conf | 4 ++--
+ conf/machine/genesyszu.conf     | 4 ++--
+ 3 files changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/conf/machine/genesyszu-3eg.conf b/conf/machine/genesyszu-3eg.conf
+index b5dbba8..90a21ed 100644
+--- a/conf/machine/genesyszu-3eg.conf
++++ b/conf/machine/genesyszu-3eg.conf
+@@ -54,8 +54,8 @@ require conf/machine/zynqmp-generic.conf
+ XILINX_WITH_ESW = "sdt"
+ 
+ # Original SDT artifacts URL
+-SDT_URI = "git://github.com/Digilent/sdt.git;protocol=https;branch=zu/3eg/genesyszu/main;rev=c3561915c1c8619ab2d9b72ac9649090768f83fd"
+-SDT_URI[S] = "${WORKDIR}/git/generated/sdt"
++SDT_URI = "git://github.com/Digilent/sdt.git;protocol=https;branch=zu/3eg/genesyszu/main;rev=c3561915c1c8619ab2d9b72ac9649090768f83fd;destsuffix=git"
++SDT_URI[S] = "${UNPACKDIR}/git/generated/sdt"
+ 
+ # Set the system device trees
+ SYSTEM_DTFILE_DEPENDS = "sdt-artifacts"
+diff --git a/conf/machine/genesyszu-5ev.conf b/conf/machine/genesyszu-5ev.conf
+index 4118600..8987c75 100644
+--- a/conf/machine/genesyszu-5ev.conf
++++ b/conf/machine/genesyszu-5ev.conf
+@@ -54,8 +54,8 @@ require conf/machine/zynqmp-generic.conf
+ XILINX_WITH_ESW = "sdt"
+ 
+ # Original SDT artifacts URL
+-SDT_URI = "git://github.com/Digilent/sdt.git;protocol=https;branch=zu/5ev/genesyszu/main;rev=234245326d62533805fd6ff5b942a17139923f38"
+-SDT_URI[S] = "${WORKDIR}/git/generated/sdt"
++SDT_URI = "git://github.com/Digilent/sdt.git;protocol=https;branch=zu/5ev/genesyszu/main;rev=234245326d62533805fd6ff5b942a17139923f38;destsuffix=git"
++SDT_URI[S] = "${UNPACKDIR}/git/generated/sdt"
+ 
+ # Set the system device trees
+ SYSTEM_DTFILE_DEPENDS = "sdt-artifacts"
+diff --git a/conf/machine/genesyszu.conf b/conf/machine/genesyszu.conf
+index f79bb91..3a58fe9 100644
+--- a/conf/machine/genesyszu.conf
++++ b/conf/machine/genesyszu.conf
+@@ -54,8 +54,8 @@ require conf/machine/zynqmp-generic.conf
+ XILINX_WITH_ESW = "sdt"
+ 
+ # Original SDT artifacts URL
+-SDT_URI = "git://github.com/Digilent/sdt.git;protocol=https;branch=zu/3eg/genesyszu/main;rev=c3561915c1c8619ab2d9b72ac9649090768f83fd"
+-SDT_URI[S] = "${WORKDIR}/git/generated/sdt"
++SDT_URI = "git://github.com/Digilent/sdt.git;protocol=https;branch=zu/3eg/genesyszu/main;rev=c3561915c1c8619ab2d9b72ac9649090768f83fd;destsuffix=git"
++SDT_URI[S] = "${UNPACKDIR}/git/generated/sdt"
+ 
+ 
+ # Set the system device trees
+-- 
+2.47.0.vfs.0.3
+
