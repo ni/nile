@@ -13,9 +13,8 @@ INITSCRIPT_NAME = "lci-runtime"
 INITSCRIPT_PARAMS = "start 27 5 . stop 90 0 1 6 ."
 SYSTEMD_SERVICE:${PN} = "lci-runtime.service"
 
-# The feed packages don't declare vb8034Daemon's need for avahi-daemon and
-# libatomic.
-RDEPENDS:${PN} = "kernel-module-g-lci kernel-module-usb-f-hid-bulk libatomic avahi-daemon"
+# The feed packages don't declare vb8034Daemon's need for avahi-daemon.
+RDEPENDS:${PN} = "kernel-module-g-lci kernel-module-usb-f-hid-bulk avahi-daemon"
 # vb8034Daemon reports the IPv6 addresses in the device info.
 RDEPENDS:${PN} += "kernel-module-ipv6"
 
