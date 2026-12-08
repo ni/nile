@@ -1,9 +1,9 @@
-LINUX_VERSION = "6.18.57"
+LINUX_VERSION = "6.18.63"
 
 KBRANCH = "nilrt/master/6.18"
-SRCREV = "771108a106a2c4334762022080bdc3002a6846e8"
+SRCREV = "3cd0175bef255acec12eaa6b54e5b22a8df0d8fb"
 
 YOCTO_KMETA_BRANCH = "yocto-6.18"
-SRCREV_meta = "cf1eb35154969907fb08e980fe6d1881c97d6a97"
+SRCREV_meta = "b8749a29aeeda8c68874c58fbc0f2df39d8c9e98"
 
 include linux-nilrt.inc
