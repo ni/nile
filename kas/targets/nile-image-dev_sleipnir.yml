@@ -1,0 +1,25 @@
+header:
+  version: 19
+  includes:
+    - kas/includes/base-config.yml
+    - kas/machines/sleipnir.yml
+
+target:
+  - nile-image-dev
+
+artifacts:
+  "Image.bin": "tmp/deploy/images/sleipnir/Image-sleipnir.bin"
+  "boot.bin": "tmp/deploy/images/sleipnir/boot.bin"
+  "boot.scr": "tmp/deploy/images/sleipnir/boot.scr"
+  "nile-image-dev-sleipnir.rootfs.cpio.gz.u-boot": "tmp/deploy/images/sleipnir/nile-image-dev-sleipnir.rootfs.cpio.gz.u-boot"
+  "nile-image-dev-sleipnir.rootfs.tar.gz": "tmp/deploy/images/sleipnir/nile-image-dev-sleipnir.rootfs.tar.gz"
+  "nile-image-dev-sleipnir.rootfs.qemuboot.conf": "tmp/deploy/images/sleipnir/nile-image-dev-sleipnir.rootfs.qemuboot.conf"
+  "sdcard/nile-image-dev-sleipnir.rootfs.wic": "tmp/deploy/images/sleipnir/nile-image-dev-sleipnir.rootfs.wic"
+  "qemu/nile-image-dev-sleipnir.rootfs.wic.qemu-sd": "tmp/deploy/images/sleipnir/nile-image-dev-sleipnir.rootfs.wic.qemu-sd"
+  "qemu/plm-sleipnir.elf": "tmp/deploy/images/sleipnir/plm-sleipnir.elf"
+  "qemu/cortexa72-linux.dtb": "tmp/deploy/images/sleipnir/devicetree/cortexa72-linux.dtb"
+  "qemu/BOOT-sleipnir_bh.bin": "tmp/deploy/images/sleipnir/BOOT-sleipnir_bh.bin"
+  "qemu/BOOT-sleipnir.bin": "tmp/deploy/images/sleipnir/BOOT-sleipnir.bin"
+  "qemu/CDO": "tmp/deploy/images/sleipnir/CDO"
+  "qemu/qemu-hw-devicetrees": "tmp/deploy/images/sleipnir/qemu-hw-devicetrees"
+  "qemu/bin": "tmp/work/x86_64-linux/qemu-helper-native/1.0/recipe-sysroot-native/usr/bin"

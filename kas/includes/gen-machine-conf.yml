@@ -1,0 +1,21 @@
+header:
+  version: 19
+
+# AMD's gen-machine-conf tool, used by scripts/regen-machine-conf to generate
+# the lopper-derived machine configuration for SDT-based machines.
+#
+# This is a tool, not a layer: kas clones and locks it but does not add it to
+# bblayers.conf. meta-xilinx also carries it as a git submodule; we don't use
+# that because kas does not initialize submodules.
+#
+# The locked commit must match the one meta-xilinx records for its
+# meta-xilinx-core/gen-machine-conf submodule, as AMD releases the two as a
+# pair. To find the right commit after updating meta-xilinx:
+#   git -C layers/meta-xilinx ls-tree HEAD meta-xilinx-core/gen-machine-conf
+repos:
+  gen-machine-conf:
+    url: "https://github.com/Xilinx/gen-machine-conf.git"
+    path: "layers/gen-machine-conf"
+    branch: "xlnx_rel_v2025.1"
+    layers:
+      .: disabled
