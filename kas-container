@@ -45,7 +45,7 @@ fi
 # having to make local edits to a bunch of recipes) until we have proper
 # signing infrastructure in place. (AB#3972149)
 if [ ! -d ${script_root_dir}/openssl-ca ]; then
-	scripts/openssl-ca.sh
+	${script_root_dir}/scripts/openssl-ca.sh
 fi
 
 # forward on to real kas-container script
