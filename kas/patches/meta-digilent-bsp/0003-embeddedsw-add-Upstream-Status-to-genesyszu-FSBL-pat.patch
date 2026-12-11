@@ -1,0 +1,42 @@
+From 8f23fc088a657a65d3ce03cb655742749bf3c3d7 Mon Sep 17 00:00:00 2001
+From: Cristina Fuentes-Curiel <cristina.fuentes-curiel@emerson.com>
+Date: Tue, 8 Dec 2026 13:30:28 -0600
+Subject: [PATCH] embeddedsw: add Upstream-Status to genesyszu FSBL patches
+
+Temporary until Digilent publishes a wrynose branch. Drop this patch
+and its kas entry when the branch is available.
+
+---
+ ...0001-Add-DDR-initialization-for-Genesys-ZU-3EG-and-5EV.patch | 2 ++
+ .../genesyszu/0001-Show-PSU-initialization-ok-message.patch     | 2 ++
+ 2 files changed, 4 insertions(+)
+
+diff --git a/recipes-bsp/embeddedsw/files/genesyszu/0001-Add-DDR-initialization-for-Genesys-ZU-3EG-and-5EV.patch b/recipes-bsp/embeddedsw/files/genesyszu/0001-Add-DDR-initialization-for-Genesys-ZU-3EG-and-5EV.patch
+index e87913f..87d8291 100644
+--- a/recipes-bsp/embeddedsw/files/genesyszu/0001-Add-DDR-initialization-for-Genesys-ZU-3EG-and-5EV.patch
++++ b/recipes-bsp/embeddedsw/files/genesyszu/0001-Add-DDR-initialization-for-Genesys-ZU-3EG-and-5EV.patch
+@@ -3,6 +3,8 @@ From: =?UTF-8?q?Ionel=20B=C4=83di=C8=99or?= <ibadisor@emerson.com>
+ Date: Mon, 2 Nov 2026 18:28:26 +0200
+ Subject: [PATCH] Add DDR initialization for Genesys ZU 3EG and 5EV
+ 
++Upstream-Status: Inappropriate [board-specific DDR configuration for Genesys ZU 3EG/5EV]
++
+ ---
+  lib/sw_apps/zynqmp_fsbl/src/xfsbl_ddr_init.c | 26 ++++++++++++++------
+  1 file changed, 18 insertions(+), 8 deletions(-)
+diff --git a/recipes-bsp/embeddedsw/files/genesyszu/0001-Show-PSU-initialization-ok-message.patch b/recipes-bsp/embeddedsw/files/genesyszu/0001-Show-PSU-initialization-ok-message.patch
+index fd28e9c..ded873e 100644
+--- a/recipes-bsp/embeddedsw/files/genesyszu/0001-Show-PSU-initialization-ok-message.patch
++++ b/recipes-bsp/embeddedsw/files/genesyszu/0001-Show-PSU-initialization-ok-message.patch
+@@ -3,6 +3,8 @@ From: =?UTF-8?q?Ionel=20B=C4=83di=C8=99or?= <ibadisor@emerson.com>
+ Date: Wed, 14 Oct 2026 11:29:36 +0300
+ Subject: [PATCH] Show PSU initialization ok message
+ 
++Upstream-Status: Inappropriate [board-specific debug message for Genesys ZU]
++
+ ---
+  lib/sw_apps/zynqmp_fsbl/src/xfsbl_initialization.c | 2 ++
+  1 file changed, 2 insertions(+)
+-- 
+2.47.0.vfs.0.3
+

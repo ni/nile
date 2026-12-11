@@ -1,0 +1,22 @@
+From 2844ef77b1f9601fccd244ee748db5d9e1627ab7 Mon Sep 17 00:00:00 2001
+From: Cristina Fuentes-Curiel <cristina.fuentes-curiel@emerson.com>
+Date: Tue, 8 Dec 2026 11:56:29 -0600
+Subject: [PATCH] conf: layer: allow wrynose
+
+Temporary until Digilent publishes a wrynose branch. Drop this patch
+and its kas entry when the branch is available.
+
+---
+ conf/layer.conf | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/conf/layer.conf b/conf/layer.conf
+index c58bea6..3cd9ef2 100644
+--- a/conf/layer.conf
++++ b/conf/layer.conf
+@@ -10,4 +10,4 @@ BBFILE_PATTERN_meta-digilent-bsp = "^${LAYERDIR}/"
+ BBFILE_PRIORITY_meta-digilent-bsp = "7"
+ 
+ LAYERDEPENDS_meta-digilent-bsp = "meta-nile"
+-LAYERSERIES_COMPAT_meta-digilent-bsp = "scarthgap"
++LAYERSERIES_COMPAT_meta-digilent-bsp = "scarthgap wrynose"
