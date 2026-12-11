@@ -5,13 +5,9 @@ IMAGE_FEATURES += "splash ssh-server-openssh package-management allow-empty-pass
 IMAGE_INSTALL = "\
     packagegroup-core-boot \
     packagegroup-core-full-cmdline \
+    packagegroup-nile-dev \
     packagegroup-nile-ptests-core \
     ${CORE_IMAGE_EXTRA_INSTALL} \
-    python3 \
-    valgrind \
-    devmem2 \
-    tcpdump \
-    btrfs-tools \
     "
 
 IMAGE_INSTALL:append:kula = " host-arm-net-mod"
