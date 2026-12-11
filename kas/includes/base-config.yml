@@ -25,6 +25,9 @@ local_conf_header:
   ipk-packages: |
     PACKAGE_CLASSES ?= "package_ipk"
 
+  hash-equivalence-db: |
+    BB_HASHSERVE_DB_DIR = "${SSTATE_DIR}"
+
 repos:
   meta-nile:
     path: "meta-nile"

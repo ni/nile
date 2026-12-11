@@ -5,15 +5,15 @@ overrides:
     bitbake:
       commit: 6e260eb6ab1631607ea414d9ff8ede1155faa5d9
     meta-amd-adaptive-socs:
-      commit: 31792ed6569eb32a2f76f02647a165bae1ce5d7c
+      commit: 00217ad570573c6e0f3996c643933fb3b6720b99
     meta-arm:
       commit: 673e8d7c5dcd14de58092eb73e6ecc5eee5c1735
     meta-ettus:
-      commit: 2556915c9214e723c935b7bc7d7a426e3a3c3021
+      commit: 7e0fe86b7c27673407f2917f9de2e5595a442d76
     meta-mender:
       commit: 1b0a813e630a335acff12daff0da2e0aa59b191b
     meta-openamp:
-      commit: e44e4a3b4abe9cc5fdfe75c43181ba82750f6865
+      commit: 4dda04a45cdf609a4ecbb862a8835d4f79fa2606
     meta-openembedded:
       commit: c734c2cb9713dbd6d50697a9f6c25ebdf3ae589e
     meta-qt5:
@@ -27,6 +27,6 @@ overrides:
     meta-virtualization:
       commit: 18d58082b2458cf85438ac6e0f2f1fd0153318cb
     meta-xilinx:
-      commit: f24f5dde78fe9a8a30d56f0ee6699bed29f21bcf
+      commit: 9ad7d683b1809de7c4307ac083635a9371d909f4
     openembedded-core:
       commit: ae5a301091f5b0574ea7444aab40b309b6d9f3f2
