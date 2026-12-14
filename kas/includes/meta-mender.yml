@@ -15,3 +15,8 @@ repos:
     url: "https://github.com/mendersoftware/meta-mender"
     path: "layers/meta-mender"
     branch: "scarthgap"
+
+  meta-mender-community:
+    url: "https://github.com/ni/meta-mender-community"
+    path: "layers/meta-mender-community"
+    branch: "scarthgap"

@@ -1,0 +1,15 @@
+header:
+  version: 19
+  includes:
+    - kas/includes/base-config.yml
+    - kas/machines/ateccgen2.yml
+
+target:
+  - ateccgen2-proprietary-image
+
+artifacts:
+  "NI-ATE-Core_RCU-Image.mender": "tmp/deploy/images/apalis-imx8/NI-ATE-Core_RCU-Image_*.mender"
+  "NI-ATE-Core_RCU-Image.mender_tezi.tar": "tmp/deploy/images/apalis-imx8/NI-ATE-Core_RCU-Image_*.mender_tezi.tar"
+  "NI-ATE-Core_RCU-Image.spdx.tar.zst": "tmp/deploy/images/apalis-imx8/NI-ATE-Core_RCU-Image_*.spdx.tar.zst"
+  "tools/mender-artifact": "tmp/sysroots-components/x86_64/mender-artifact-native/usr/bin/mender-artifact"
+  "tools/openssl-lib": "tmp/sysroots-components/x86_64/openssl-native/usr/lib"
