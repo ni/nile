@@ -1,0 +1,16 @@
+header:
+  version: 19
+
+repos:
+  meta-ateccgen2:
+    url: "https://github.com/ni/meta-ateccgen2"
+    path: "layers/meta-ateccgen2"
+    branch: "scarthgap"
+
+  rcu-service:
+    url: "https://github.com/ni/rcu-service.git"
+    path: "layers/rcu-service"
+    branch: "scarthgap"
+    # Source only, not a layer
+    layers:
+      .: disabled
