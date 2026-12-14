@@ -13,7 +13,9 @@ CA="rauc CA"
 # After the CRL expires, signatures cannot be verified anymore
 CRL="-crldays 5000"
 
-BASE="$(pwd)/openssl-ca"
+script_root_dir=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+
+BASE="${script_root_dir}/../openssl-ca"
 
 if [ -e $BASE ]; then
   echo "$BASE already exists"
