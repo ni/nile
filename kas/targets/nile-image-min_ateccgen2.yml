@@ -1,0 +1,16 @@
+header:
+  version: 19
+  includes:
+    - kas/includes/base-config.yml
+    - kas/machines/ateccgen2.yml
+
+target:
+  - ateccgen2-minimal-image
+
+artifacts:
+  "NI-ATE-Core_RCU-Image_custom.mender": "tmp/deploy/images/apalis-imx8/NI-ATE-Core_RCU-Image_custom.mender"
+  "NI-ATE-Core_RCU-Image_custom.mender_tezi.tar": "tmp/deploy/images/apalis-imx8/NI-ATE-Core_RCU-Image_custom.mender_tezi.tar"
+  "NI-ATE-Core_RCU-Image_custom.sdimg.gz": "tmp/deploy/images/apalis-imx8/NI-ATE-Core_RCU-Image_custom.sdimg.gz"
+  "NI-ATE-Core_RCU-Image_custom.sdimg.bmap": "tmp/deploy/images/apalis-imx8/NI-ATE-Core_RCU-Image_custom.sdimg.bmap"
+  "NI-ATE-Core_RCU-Image_custom.manifest": "tmp/deploy/images/apalis-imx8/NI-ATE-Core_RCU-Image_custom.manifest"
+  "NI-ATE-Core_RCU-Image_custom.spdx.tar.zst": "tmp/deploy/images/apalis-imx8/NI-ATE-Core_RCU-Image_custom.spdx.tar.zst"

@@ -1,0 +1,145 @@
+header:
+  version: 19
+  includes:
+    - kas/includes/base-config.yml
+    - kas/includes/meta-yocto.yml
+    - kas/includes/meta-freescale.yml
+    - kas/includes/meta-mender.yml
+    - kas/includes/meta-toradex.yml
+    - kas/includes/meta-security.yml
+    - kas/includes/meta-ti.yml
+    - kas/includes/meta-qt5.yml
+    - kas/includes/ateccgen2-common.yml
+
+machine: apalis-imx8
+
+# Matches the DISTRO used by meta-ateccgen2's buildconf/local.conf; tdx-base.inc sets KERNEL_DTBVENDORED=1
+# which installs DTBs under /boot/freescale/ as ateccgen2-base-image.inc expects.
+distro: tdx-xwayland
+
+# The CI pipeline overrides RCU_VERSION (e.g. 27.0.0d12) by exporting it in the environment
+env:
+  RCU_VERSION: custom
+
+local_conf_header:
+  ateccgen2-version: |
+    MENDER_ARTIFACT_NAME = "${RCU_VERSION}"
+
+  ateccgen2-fsl-eula: |
+    ACCEPT_FSL_EULA = "1"
+
+  ateccgen2-mender-toradex: |
+    # Equivalent of meta-mender-toradex-nxp/templates/local.conf.append as applied by buildconf/export
+    TORADEX_BSP_VERSION = "toradex-bsp-7.8.0"
+    INHERIT += "mender-toradex"
+    MENDER_FEATURES_ENABLE:append = " mender-uboot mender-image-sd"
+    MENDER_FEATURES_DISABLE:append = " mender-grub mender-image-uefi"
+    IMAGE_CLASSES += "image_type_mender_tezi"
+    IMAGE_FSTYPES:append = " mender_tezi"
+    IMAGE_FSTYPES:remove = " teziimg"
+    KERNEL_IMAGETYPE:aarch64:mender-grub = "Image"
+    IMAGE_BOOT_FILES:remove:mender-grub = "boot.scr-verdin-imx8mm;boot.scr"
+    IMAGE_BOOT_FILES:remove:mender-uboot = "zImage ${KERNEL_DEVICETREE} overlays.txt overlays/*;overlays/"
+    MENDER_IMAGE_BOOTLOADER_BOOTSECTOR_OFFSET:apalis-imx8 = "0"
+    MENDER_BOOT_PART_SIZE_MB:apalis-imx8 = "32"
+    OFFSET_SPL_PAYLOAD:apalis-imx8 = ""
+    MENDER_STORAGE_DEVICE:apalis-imx8 = "/dev/mmcblk0"
+    MENDER_STORAGE_TOTAL_SIZE_MB:apalis-imx8 = "4096"
+    KERNEL_DEVICETREE:apalis-imx8 = "freescale/imx8-apalis-smartracks.dtb"
+    MENDER_UBOOT_POST_SETUP_COMMANDS:append = " ; setenv tdxargs \${tdxargs} \${bootargs}; "
+    MENDER_UBOOT_POST_SETUP_COMMANDS:append = " ; setenv overlays_file /boot/overlays.txt ; setenv overlays_prefix boot/overlays/ "
+
+  ateccgen2-rcu-service: |
+    # rcu-service recipes sit one directory deeper than layer.conf's BBFILES glob
+    BBFILES += "${TOPDIR}/../layers/meta-ateccgen2/recipes-ni/proprietary/*/*.bb"
+
+    # Build rcu-service from the kas-checked-out repo (branch scarthgap), like the old pipeline did,
+    # instead of the recipe's SRC_URI which tracks the incompatible main branch
+    INHERIT += "externalsrc"
+    EXTERNALSRC:pn-rcu-service = "${TOPDIR}/../layers/rcu-service"
+    EXTERNALSRC:pn-rcu-service-cpp-test-client = "${TOPDIR}/../layers/rcu-service"
+    EXTERNALSRC:pn-rcu-service-python-test-client = "${TOPDIR}/../layers/rcu-service"
+    SRC_URI:pn-rcu-service = ""
+    SRC_URI:pn-rcu-service-cpp-test-client = ""
+    SRC_URI:pn-rcu-service-python-test-client = ""
+
+repos:
+  meta-openembedded:
+    layers:
+      meta-oe:
+      meta-filesystems:
+      meta-gnome:
+      meta-xfce:
+      meta-networking:
+      meta-multimedia:
+      meta-python:
+
+  meta-yocto:
+    layers:
+      meta-poky:
+
+  openembedded-core:
+    layers:
+      meta:
+
+  meta-freescale-3rdparty:
+    layers:
+      .:
+
+  meta-freescale-distro:
+    layers:
+      .:
+
+  meta-freescale:
+    layers:
+      .:
+
+  meta-toradex-bsp-common:
+    layers:
+      .:
+
+  meta-toradex-nxp:
+    layers:
+      .:
+
+  meta-toradex-ti:
+    layers:
+      .:
+
+  meta-toradex-demos:
+    layers:
+      .:
+
+  meta-toradex-distro:
+    layers:
+      .:
+
+  meta-arm:
+    layers:
+      meta-arm:
+      meta-arm-toolchain:
+
+  meta-security:
+    layers:
+      meta-tpm:
+
+  meta-ti:
+    layers:
+      meta-ti-bsp:
+      meta-ti-extras:
+
+  meta-qt5:
+    layers:
+      .:
+
+  meta-mender:
+    layers:
+      meta-mender-core:
+
+  meta-mender-community:
+    layers:
+      meta-mender-toradex-nxp:
+
+  meta-ateccgen2:
+    layers:
+      .:

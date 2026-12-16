@@ -1,0 +1,40 @@
+header:
+  version: 14
+overrides:
+  repos:
+    bitbake:
+      commit: cd50c3481e32afff995a143c3459cfa5ae25abd5
+    meta-openembedded:
+      commit: b5874ea07d69919d9b40d59f2c2f0bbd24bc3259
+    meta-yocto:
+      commit: 961c2399d06fbdb04ee27d06079e186d2c4a14ad
+    openembedded-core:
+      commit: 04f18f976b3809e195433b6b31a6121014bdc37c
+    meta-freescale-3rdparty:
+      commit: ce10c065119c2d4e359235c77aae7e0d843533ef
+    meta-freescale-distro:
+      commit: b9d6a5d9931922558046d230c1f5f4ef6ee72345
+    meta-freescale:
+      commit: ce51eb5486e87a34f04f0367351e3217855b17ba
+    meta-toradex-bsp-common:
+      commit: 63f3b4af0ef25cb0a5125de1b519be088b049347
+    meta-toradex-nxp:
+      commit: bc45f2374f5f5db4e0875477765e3068741b1f84
+    meta-toradex-ti:
+      commit: 6e74862c837921ce8f05afc9714b0f3ac29879fc
+    meta-toradex-demos:
+      commit: 28b67de839fd5cb32da42b65a8a700781fb72144
+    meta-toradex-distro:
+      commit: 772c237011e1eea2dbc9150ba614be7fd6a4cbf9
+    meta-arm:
+      commit: 0a4b911d9fd63ab29c4532a907fae3282dbdcfe4
+    meta-security:
+      commit: b13f1705d723650de61277670c8a76aadea4cfdd
+    meta-ti:
+      commit: ef43a90c91d5a9754b2f28f09debd553fbc6a2d5
+    meta-qt5:
+      commit: 916d37e38077850ff5a0ac4fce6f2a55ba5b2a86
+    meta-ettus:
+      commit: f2dea8235026cddea18b41d2fb61aae8a9f1c468
+    meta-mender:
+      commit: 8ab74a35a94cd39b7eed8603ab76c15a6d637a4a
