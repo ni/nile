@@ -7,7 +7,6 @@ env:
 local_conf_header:
   mender: |
     INHERIT += "mender-full"
-    PREFERRED_PROVIDER:mender = "mender-client"
     INIT_MANAGER = "systemd"
 
 repos:
