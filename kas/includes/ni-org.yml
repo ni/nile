@@ -20,3 +20,5 @@ local_conf_header:
     # registries have non-semver package versions
     NUGET_REGISTRY_rnd-nuget-release_SEMVER = "0"
     NUGET_REGISTRY_rnd-nuget-pre_SEMVER = "0"
+  uhd-image-mirror: |
+    UHD_BASE_URL ?= "http://orbitty.amer.corp.natinst.com:9090/binaries/cache/"
