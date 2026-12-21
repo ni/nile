@@ -1,0 +1,18 @@
+header:
+  version: 19
+
+repos:
+  meta-freescale-3rdparty:
+    url: "https://github.com/Freescale/meta-freescale-3rdparty"
+    path: "layers/meta-freescale-3rdparty"
+    branch: "scarthgap"
+
+  meta-freescale-distro:
+    url: "https://github.com/Freescale/meta-freescale-distro"
+    path: "layers/meta-freescale-distro"
+    branch: "scarthgap"
+
+  meta-freescale:
+    url: "https://github.com/Freescale/meta-freescale"
+    path: "layers/meta-freescale"
+    branch: "scarthgap"

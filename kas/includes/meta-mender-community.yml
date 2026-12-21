@@ -1,0 +1,8 @@
+header:
+  version: 19
+
+repos:
+  meta-mender-community:
+    url: "https://github.com/ni/meta-mender-community"
+    path: "layers/meta-mender-community"
+    branch: "scarthgap"

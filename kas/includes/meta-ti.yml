@@ -1,0 +1,8 @@
+header:
+  version: 19
+
+repos:
+  meta-ti:
+    url: "https://git.yoctoproject.org/meta-ti.git"
+    path: "layers/meta-ti"
+    branch: "scarthgap"
