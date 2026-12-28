@@ -1,0 +1,28 @@
+header:
+  version: 19
+
+repos:
+  meta-toradex-bsp-common:
+    url: "https://git.toradex.com/cgit/meta-toradex-bsp-common.git"
+    path: "layers/meta-toradex-bsp-common"
+    branch: "scarthgap-7.x.y"
+
+  meta-toradex-nxp:
+    url: "https://git.toradex.com/cgit/meta-toradex-nxp.git"
+    path: "layers/meta-toradex-nxp"
+    branch: "scarthgap-7.x.y"
+
+  meta-toradex-ti:
+    url: "https://git.toradex.com/cgit/meta-toradex-ti.git"
+    path: "layers/meta-toradex-ti"
+    branch: "scarthgap-7.x.y"
+
+  meta-toradex-demos:
+    url: "https://git.toradex.com/cgit/meta-toradex-demos.git"
+    path: "layers/meta-toradex-demos"
+    branch: "scarthgap-7.x.y"
+
+  meta-toradex-distro:
+    url: "https://git.toradex.com/cgit/meta-toradex-distro.git"
+    path: "layers/meta-toradex-distro"
+    branch: "scarthgap-7.x.y"

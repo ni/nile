@@ -1,0 +1,130 @@
+header:
+  version: 19
+  includes:
+    - kas/includes/base-config.yml
+    - kas/includes/meta-yocto.yml
+    - kas/includes/meta-freescale.yml
+    - kas/includes/meta-mender.yml
+    - kas/includes/meta-mender-community.yml
+    - kas/includes/meta-toradex.yml
+    - kas/includes/meta-security.yml
+    - kas/includes/meta-ti.yml
+    - kas/includes/meta-qt5.yml
+    - kas/includes/ateccgen2-common.yml
+
+# ni-ateccgen2 (meta-ateccgen2 conf/machine/ni-ateccgen2.conf) builds on apalis-imx8 and carries
+# the Mender/Toradex and board settings that buildconf/export applies.
+machine: ni-ateccgen2
+
+# Matches the DISTRO used by meta-ateccgen2's buildconf/local.conf; tdx-base.inc sets KERNEL_DTBVENDORED=1
+# which installs DTBs under /boot/freescale/ as ateccgen2-base-image.inc expects.
+distro: tdx-xwayland
+
+# The CI pipeline overrides RCU_VERSION (e.g. 27.0.0d12) by exporting it in the environment
+env:
+  RCU_VERSION: custom
+
+local_conf_header:
+  ateccgen2-version: |
+    MENDER_ARTIFACT_NAME = "${RCU_VERSION}"
+
+  ateccgen2-fsl-eula: |
+    ACCEPT_FSL_EULA = "1"
+
+  ateccgen2-image-features: |
+    EXTRA_IMAGE_FEATURES ?= "package-management"
+
+  ateccgen2-rcu-service: |
+    # rcu-service recipes sit one directory deeper than layer.conf's BBFILES glob
+    BBFILES += "${TOPDIR}/../layers/meta-ateccgen2/recipes-ni/proprietary/*/*.bb"
+
+    # Build rcu-service from the kas-checked-out repo (branch scarthgap), like the old pipeline did,
+    # instead of the recipe's SRC_URI which tracks the incompatible main branch
+    INHERIT += "externalsrc"
+    EXTERNALSRC:pn-rcu-service = "${TOPDIR}/../layers/rcu-service"
+    EXTERNALSRC:pn-rcu-service-cpp-test-client = "${TOPDIR}/../layers/rcu-service"
+    EXTERNALSRC:pn-rcu-service-python-test-client = "${TOPDIR}/../layers/rcu-service"
+    SRC_URI:pn-rcu-service = ""
+    SRC_URI:pn-rcu-service-cpp-test-client = ""
+    SRC_URI:pn-rcu-service-python-test-client = ""
+
+repos:
+  meta-openembedded:
+    layers:
+      meta-oe:
+      meta-filesystems:
+      meta-gnome:
+      meta-xfce:
+      meta-networking:
+      meta-multimedia:
+      meta-python:
+
+  meta-yocto:
+    layers:
+      meta-poky:
+
+  openembedded-core:
+    layers:
+      meta:
+
+  meta-freescale-3rdparty:
+    layers:
+      .:
+
+  meta-freescale-distro:
+    layers:
+      .:
+
+  meta-freescale:
+    layers:
+      .:
+
+  meta-toradex-bsp-common:
+    layers:
+      .:
+
+  meta-toradex-nxp:
+    layers:
+      .:
+
+  meta-toradex-ti:
+    layers:
+      .:
+
+  meta-toradex-demos:
+    layers:
+      .:
+
+  meta-toradex-distro:
+    layers:
+      .:
+
+  meta-arm:
+    layers:
+      meta-arm:
+      meta-arm-toolchain:
+
+  meta-security:
+    layers:
+      meta-tpm:
+
+  meta-ti:
+    layers:
+      meta-ti-bsp:
+      meta-ti-extras:
+
+  meta-qt5:
+    layers:
+      .:
+
+  meta-mender:
+    layers:
+      meta-mender-core:
+
+  meta-mender-community:
+    layers:
+      meta-mender-toradex-nxp:
+
+  meta-ateccgen2:
+    layers:
+      .:
