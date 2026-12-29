@@ -2,7 +2,7 @@ require nile-image-lci.bb
 
 SUMMARY = "Development firmware image for LCI"
 
-LCI_BUNDLE_NAME = "VB-8034-dev.cfg"
+LCI_BUNDLE_NAME = "${LCI_BUNDLE_BASENAME}-dev.cfg"
 
 # Leave the nowayout SWDT unarmed so the daemon can be debugged.
 IMAGE_INSTALL:remove = "lci-runtime-watchdog"

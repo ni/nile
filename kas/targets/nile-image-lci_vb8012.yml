@@ -1,0 +1,17 @@
+header:
+  version: 19
+  includes:
+    - kas/includes/base-config.yml
+    - kas/machines/vb8012.yml
+    - kas/includes/lci.yml
+
+target:
+  - nile-image-lci
+
+artifacts:
+  "lci-kernel.itb": "tmp/deploy/images/vb8012/lci-kernel.itb"
+  "bootfs.ubifs": "tmp/deploy/images/vb8012/bootfs.ubifs"
+  "ni-76F6.dtb": "tmp/deploy/images/vb8012/ni-76F6.dtb"
+  "nile-image-lci-vb8012.rootfs.squashfs": "tmp/deploy/images/vb8012/nile-image-lci-vb8012.rootfs.squashfs"
+  "VB-8012.cfg": "tmp/deploy/images/vb8012/VB-8012.cfg"
+  "firmware.info": "tmp/deploy/images/vb8012/firmware.info"

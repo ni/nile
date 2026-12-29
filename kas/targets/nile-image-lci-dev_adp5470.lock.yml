@@ -1,0 +1,18 @@
+header:
+  version: 14
+overrides:
+  repos:
+    bitbake:
+      commit: 6e260eb6ab1631607ea414d9ff8ede1155faa5d9
+    meta-amd-adaptive-socs:
+      commit: f3c9a6e3d52f40abb4ef6a429fa075e44111b454
+    meta-arm:
+      commit: 673e8d7c5dcd14de58092eb73e6ecc5eee5c1735
+    meta-openamp:
+      commit: 4dda04a45cdf609a4ecbb862a8835d4f79fa2606
+    meta-openembedded:
+      commit: c734c2cb9713dbd6d50697a9f6c25ebdf3ae589e
+    meta-xilinx:
+      commit: d0d780700c061c4ca6007680d0e3b03f2dad7641
+    openembedded-core:
+      commit: ae5a301091f5b0574ea7444aab40b309b6d9f3f2

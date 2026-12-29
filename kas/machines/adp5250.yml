@@ -1,0 +1,6 @@
+header:
+  version: 19
+  includes:
+    - kas/machines/lci-common.yml
+
+machine: adp5250

@@ -1,4 +1,4 @@
-# vb8034Daemon runs as lvuser:ni.
+# The LCI daemon runs as lvuser:ni.
 SUBSYSTEM=="uio", KERNEL=="uio0", OWNER="lvuser", GROUP="ni"
 SUBSYSTEM=="hidgb", OWNER="lvuser", GROUP="ni"
 SUBSYSTEM=="hidg_bulk", OWNER="lvuser", GROUP="ni"

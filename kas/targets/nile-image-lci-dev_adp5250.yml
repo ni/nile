@@ -1,0 +1,17 @@
+header:
+  version: 19
+  includes:
+    - kas/includes/base-config.yml
+    - kas/machines/adp5250.yml
+    - kas/includes/lci.yml
+
+target:
+  - nile-image-lci-dev
+
+artifacts:
+  "lci-kernel.itb": "tmp/deploy/images/adp5250/lci-kernel.itb"
+  "bootfs.ubifs": "tmp/deploy/images/adp5250/bootfs.ubifs"
+  "ni-7AB9.dtb": "tmp/deploy/images/adp5250/ni-7AB9.dtb"
+  "nile-image-lci-dev-adp5250.rootfs.squashfs": "tmp/deploy/images/adp5250/nile-image-lci-dev-adp5250.rootfs.squashfs"
+  "ADP5250-dev.cfg": "tmp/deploy/images/adp5250/ADP5250-dev.cfg"
+  "firmware.info": "tmp/deploy/images/adp5250/firmware.info"

@@ -1,12 +1,12 @@
 [Unit]
-Description=VB-8034 LCI daemon
-ConditionFileIsExecutable=/usr/local/natinst/bin/vb8034Daemon
+Description=LCI daemon
+ConditionFileIsExecutable=@LCI_DAEMON@
 Wants=avahi-daemon.service
 After=network.target avahi-daemon.service niauth.service lci-populateconfig.service
 
 [Service]
 ExecStartPre=+@LIBEXECDIR@/lci-runtime-prepare
-ExecStart=/usr/local/natinst/bin/vb8034Daemon
+ExecStart=@LCI_DAEMON@
 User=lvuser
 Group=ni
 # The daemon runs its DMA poll threads at SCHED_FIFO max priority.

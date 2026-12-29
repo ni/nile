@@ -1,7 +1,7 @@
 #!/bin/sh
 
-DAEMON=/usr/local/natinst/bin/vb8034Daemon
-NAME=vb8034Daemon
+DAEMON=@LCI_DAEMON@
+NAME=$(basename $DAEMON)
 PREPARE=@LIBEXECDIR@/lci-runtime-prepare
 
 case "$1" in

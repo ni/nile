@@ -51,4 +51,4 @@ do_install() {
 FILES:${PN} += "${sysconfdir}/fw_env.config ${systemd_system_unitdir} ${systemd_unitdir}/network \
     ${nonarch_libdir}/tmpfiles.d"
 
-COMPATIBLE_MACHINE = "vb8034"
+COMPATIBLE_MACHINE = "lci"

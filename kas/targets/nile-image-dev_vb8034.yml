@@ -14,7 +14,6 @@ target:
 artifacts:
   "boot.bin": "tmp/deploy/images/vb8034/boot.bin"
   "boot.scr": "tmp/deploy/images/vb8034/boot.scr"
-  "download-vb8034.bit": "tmp/deploy/images/vb8034/download-vb8034.bit"
   "fsbl-vb8034.elf": "tmp/deploy/images/vb8034/fsbl-vb8034.elf"
   "uImage": "tmp/deploy/images/vb8034/uImage"
   "zImage": "tmp/deploy/images/vb8034/zImage"

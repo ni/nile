@@ -1,6 +1,6 @@
 #!/bin/sh
 # Load the LCI USB gadget with the g_lci.* options from the kernel command line
-# and prepare what vb8034Daemon needs before it starts as lvuser.
+# and prepare what the LCI daemon needs before it starts as lvuser.
 
 lci_value() {
     sed -n "s/.*g_lci\\.$1=\\([^ ]*\\).*/\\1/p" /proc/cmdline
@@ -14,6 +14,8 @@ id_vendor=$(lci_value idVendor)
 id_product=$(lci_value idProduct)
 serial_number=$(lci_value iSerialNumber)
 manufacturer=$(lci_string manufacturer)
+# The bootscript leaves it out to keep bootargs within U-Boot's 256 bytes.
+test -n "$manufacturer" || manufacturer="@LCI_GADGET_MANUFACTURER@"
 product=$(lci_string product)
 cdrom=$(lci_value cdrom)
 backing_file=$(lci_value file)
@@ -26,8 +28,7 @@ fi
 /sbin/modprobe usb_f_hid_bulk || exit $?
 set -- idVendor="$id_vendor" idProduct="$id_product" \
     iSerialNumber="$serial_number" product="$product" \
-    cdrom="$cdrom" file="$backing_file"
-test -z "$manufacturer" || set -- "$@" manufacturer="$manufacturer"
+    manufacturer="$manufacturer" cdrom="$cdrom" file="$backing_file"
 /sbin/modprobe g_lci "$@" || exit $?
 # Wait for udev to apply the lvuser ownership of the new hidg nodes.
 udevadm settle

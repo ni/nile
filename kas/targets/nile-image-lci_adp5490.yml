@@ -1,0 +1,17 @@
+header:
+  version: 19
+  includes:
+    - kas/includes/base-config.yml
+    - kas/machines/adp5490.yml
+    - kas/includes/lci.yml
+
+target:
+  - nile-image-lci
+
+artifacts:
+  "lci-kernel.itb": "tmp/deploy/images/adp5490/lci-kernel.itb"
+  "bootfs.ubifs": "tmp/deploy/images/adp5490/bootfs.ubifs"
+  "ni-7ABB.dtb": "tmp/deploy/images/adp5490/ni-7ABB.dtb"
+  "nile-image-lci-adp5490.rootfs.squashfs": "tmp/deploy/images/adp5490/nile-image-lci-adp5490.rootfs.squashfs"
+  "ADP5490.cfg": "tmp/deploy/images/adp5490/ADP5490.cfg"
+  "firmware.info": "tmp/deploy/images/adp5490/firmware.info"

@@ -1,9 +1,9 @@
-SUMMARY = "VB-8034 FIT boot image (lci-kernel.itb) and bootfs UBI volume"
+SUMMARY = "LCI FIT boot image (lci-kernel.itb) and bootfs UBI volume"
 DESCRIPTION = "FIT (raw kernel Image, ni-lci DTB, boot \
 script, FPGA bitstream) and the bootfs.ubifs volume that carries it as lci0.itb."
 LICENSE = "CLOSED"
 
-COMPATIBLE_MACHINE = "vb8034"
+COMPATIBLE_MACHINE = "lci"
 
 SRC_URI = "file://bootscript.txt"
 
@@ -21,9 +21,8 @@ EXCLUDE_FROM_WORLD = "1"
 # Version string embedded in the FIT metadata (cosmetic).
 LCI_FW_VERSION ?= "${BUILDNAME}"
 
-# FPGA bitstream embedded in the FIT (VB2Master synth bit.bin, distinct from the
-# FSBL bootgen bitstream).
-LCI_FPGA_BITBIN ?= "${STAGING_DATADIR}/lci-boot-inputs/vb8034_master_synth.bit.bin"
+# FPGA bitstream embedded in the FIT (the family's master FPGA).
+LCI_FPGA_BITBIN ?= "${STAGING_DATADIR}/lci-boot-inputs/${LCI_FIT_BITSTREAM}"
 
 # LCI NAND UBI geometry (min I/O 2KB, LEB 126KB = 128K PEB - 2K, <=250 LEBs).
 LCI_UBIFS_MIN_IO ?= "2048"
@@ -51,7 +50,7 @@ do_compile() {
 /dts-v1/;
 
 / {
-    description = "VB-8034 firmware";
+    description = "${LCI_BUNDLE_BASENAME} firmware";
     version = "${LCI_FW_VERSION}";
     #address-cells = <1>;
 
@@ -101,7 +100,7 @@ do_compile() {
             kernel = "kernel@1";
             fdt = "fdt@1";
             fpga = "fpga@1";
-            gadget-cdrom = <1>;
+            gadget-cdrom = <${LCI_GADGET_CDROM}>;
             gadget-rndis = <0>;
         };
     };

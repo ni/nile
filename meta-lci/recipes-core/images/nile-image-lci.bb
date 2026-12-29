@@ -1,7 +1,7 @@
 SUMMARY = "Production firmware image for LCI"
 LICENSE = "MIT"
 
-COMPATIBLE_MACHINE = "vb8034"
+COMPATIBLE_MACHINE = "lci"
 
 IMAGE_FEATURES += "ssh-server-openssh"
 
@@ -18,11 +18,11 @@ IMAGE_INSTALL = "\
 
 # LCI runtime, installed from the ni-lci feed. These are feed-only packages
 # (no local OE recipe), so use IMAGE_INSTALL_NODEPS; opkg resolves their runtime
-# Depends from the configured feeds at do_rootfs. vb8034Daemon dlopens nicurl's
+# Depends from the configured feeds at do_rootfs. The daemon dlopens nicurl's
 # libcurlimpl, so no package depends on it. The system web server has no
 # hard-float port yet; lci-legacy-webserver carries the soft-float one as a
 # chroot, with its own init script.
-IMAGE_INSTALL_NODEPS:append = " nilcidriver-vb8034 lciutils lci-legacy-artifacts-vb8034 ni-auth nicurl lci-legacy-webserver"
+IMAGE_INSTALL_NODEPS:append = " nilcidriver-${LCI_FAMILY} lciutils lci-legacy-artifacts-${LCI_FAMILY} ni-auth nicurl lci-legacy-webserver"
 
 # OE packages that the feed packages depend on; NODEPS hides them from bitbake.
 LCI_FEED_DEPENDS = "libavahi-client mtd-utils mtd-utils-ubifs openssl-bin ca-certificates"
@@ -35,7 +35,7 @@ do_rootfs[depends] += "libcap-native:do_populate_sysroot"
 IMAGE_INSTALL:append = " haveged lci-runtime lci-runtime-watchdog"
 
 # Read-only squashfs is the updater's root payload; the FIT lci.itb and bootfs
-# UBI volume are produced by lci-fitimage (EXTRA_IMAGEDEPENDS in vb8034.conf).
+# UBI volume are produced by lci-fitimage (EXTRA_IMAGEDEPENDS in lci.inc).
 IMAGE_FSTYPES = "squashfs"
 
 inherit core-image
@@ -62,7 +62,7 @@ ROOTFS_POSTPROCESS_COMMAND += "lci_prepare_readonly_rootfs;"
 
 # The nirtcfg and libnitargetcfg postinsts only run on the target. nirtcfg's
 # changes myRIO settings; libnitargetcfg's marks the target as configurable by
-# NI software and adds wireless security types. VB-8034 needs neither, so mark
+# NI software and adds wireless security types. LCI needs neither, so mark
 # them configured.
 lci_skip_target_postinsts() {
     for pkg in nirtcfg libnitargetcfg; do
@@ -133,7 +133,7 @@ lci_firmware_version() {
 }
 ROOTFS_POSTPROCESS_COMMAND += "lci_firmware_version;"
 
-# niauth_daemon and its clients (e.g. vb8034Daemon as lvuser) create sockets in
+# niauth_daemon and its clients (e.g. the LCI daemon as lvuser) create sockets in
 # /var/local/natinst/ipc, which is on the read-only root; keep it on tmpfs.
 lci_niauth_ipc_volatile() {
     install -d ${IMAGE_ROOTFS}/var/local/natinst ${IMAGE_ROOTFS}${sysconfdir}/default/volatiles
@@ -192,7 +192,7 @@ do_bundle() {
     install -d "${work}"
 
     if [ -z "${LCI_BUNDLE_NAME}" ] || [ -z "${MANIFEST_DEVICECODE}" ]; then
-        bbfatal "LCI_BUNDLE_NAME and MANIFEST_DEVICECODE must be set by the machine conf (see conf/machine/vb8034.conf)."
+        bbfatal "LCI_BUNDLE_NAME and MANIFEST_DEVICECODE must be set by the machine conf (see conf/machine/include/lci.inc)."
     fi
 
     cat > "${work}/firmware.info" <<EOF
@@ -217,7 +217,8 @@ EOF
         if [ "${rem}" != "0" ]; then
             bbfatal "${f} size (${sz}) is not a multiple of 2048 bytes"
         fi
-        if [ "${f}" = "sfp.iso" ] && [ "${sz}" -lt 614400 ]; then
+        # ADP bundles carry a stand-in ISO; the gadget serves no CD-ROM there.
+        if [ "${f}" = "sfp.iso" ] && [ "${LCI_GADGET_CDROM}" != "0" ] && [ "${sz}" -lt 614400 ]; then
             bbfatal "${f} size (${sz}) is below the 300-sector CD-ROM minimum"
         fi
     done
